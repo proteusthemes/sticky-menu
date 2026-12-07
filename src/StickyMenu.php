@@ -164,7 +164,7 @@ class StickyMenu {
 
 						// Display the Call-to-Action button if the page is selected in customizer.
 						$selected_page = get_theme_mod( 'sticky_menu_featured_page_select', $this->default_settings['fp_select'] );
-						$page_id       = absint( $selected_page );
+						$page_id       = absint( apply_filters( 'wpml_object_id', absint( $selected_page ), 'page', true ) );
 						$show_cta      = 'custom-url' === $selected_page || ( $page_id > 0 && 'publish' === get_post_status( $page_id ) );
 
 						if ( $show_cta ) :
@@ -179,8 +179,8 @@ class StickyMenu {
 								$cta['url']  = get_theme_mod( 'sticky_menu_featured_page_custom_url', $this->default_settings['fp_cutsom_url'] );
 							}
 							else {
-								$cta['text'] = get_the_title( absint( $selected_page ) );
-								$cta['url']  = get_permalink( absint( $selected_page ) );
+								$cta['text'] = get_the_title( $page_id );
+								$cta['url']  = get_permalink( $page_id );
 							}
 
 							// Start output buffer for displaying the CTA html output.
